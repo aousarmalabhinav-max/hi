@@ -1,0 +1,72 @@
+--------------------------------------------------
+-- Create Function
+--------------------------------------------------
+
+CREATE OR REPLACE FUNCTION Age_calc
+(
+    dob IN DATE,
+    mon OUT NUMBER,
+    dy OUT NUMBER
+)
+
+RETURN NUMBER
+
+IS
+
+    yrs NUMBER;
+
+BEGIN
+
+    yrs := FLOOR(MONTHS_BETWEEN(SYSDATE,dob)/12);
+
+    mon := FLOOR(MOD(MONTHS_BETWEEN(SYSDATE,dob),12));
+
+    dy := FLOOR(SYSDATE -
+         ADD_MONTHS(dob,(yrs*12)+mon));
+
+    RETURN yrs;
+
+END;
+/
+
+DECLARE
+
+    years NUMBER;
+    months NUMBER;
+    days NUMBER;
+
+BEGIN
+
+    years := Age_calc
+    (
+        '15-MAY-2003',
+        months,
+        days
+    );
+
+    DBMS_OUTPUT.PUT_LINE
+    (
+        'Age = ' || years ||
+        ' Years ' || months ||
+        ' Months ' || days || ' Days'
+    );
+
+END;
+/
+
+Aim:
+
+To create a stored function Age_calc to calculate age in years, months and days using date of birth.
+
+Objective:
+To create a stored function in PL/SQL.
+To calculate age from date of birth.
+To return years directly using RETURN statement.
+To return months and days using OUT parameters.
+Theory:
+
+A stored function in PL/SQL is a named block that performs a specific task and returns a value. In this experiment, the function Age_calc accepts date of birth as input parameter. The age is calculated using system date and birth date. The function returns age in years directly using RETURN statement, while months and days are returned indirectly through OUT parameters. This demonstrates the use of functions, parameters and date calculations in PL/SQL.
+
+Conclusion:
+
+Thus, the stored function Age_calc was successfully created and executed to calculate age in years, months and days using PL/SQL function and parameters.

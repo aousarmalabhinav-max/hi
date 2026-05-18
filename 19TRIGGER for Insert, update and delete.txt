@@ -1,0 +1,143 @@
+--------------------------------------------------
+-- Create EMP Table
+--------------------------------------------------
+
+CREATE TABLE Emp(
+    Emp_no NUMBER,
+    Emp_name VARCHAR2(30),
+    Emp_salary NUMBER
+);
+
+--------------------------------------------------
+-- Create Tracking Table
+--------------------------------------------------
+
+CREATE TABLE Tracking(
+    Emp_no NUMBER,
+    Emp_salary NUMBER
+);
+
+--------------------------------------------------
+-- Insert Sample Records
+--------------------------------------------------
+
+INSERT INTO Emp
+VALUES(101,'Aditya',60000);
+
+INSERT INTO Emp
+VALUES(102,'Rahul',55000);
+
+COMMIT;
+
+--------------------------------------------------
+-- Create AFTER Trigger
+--------------------------------------------------
+
+CREATE OR REPLACE TRIGGER emp_trigger
+
+AFTER INSERT OR UPDATE OR DELETE
+ON Emp
+
+FOR EACH ROW
+
+BEGIN
+
+    --------------------------------------------------
+    -- INSERT CONDITION
+    --------------------------------------------------
+
+    IF INSERTING THEN
+
+        IF :NEW.Emp_salary < 50000 THEN
+
+            INSERT INTO Tracking
+            VALUES(:NEW.Emp_no,:NEW.Emp_salary);
+
+            DBMS_OUTPUT.PUT_LINE
+            (
+                'Salary less than 50000 inserted'
+            );
+
+        END IF;
+
+    --------------------------------------------------
+    -- UPDATE CONDITION
+    --------------------------------------------------
+
+    ELSIF UPDATING THEN
+
+        IF :NEW.Emp_salary < 50000 THEN
+
+            INSERT INTO Tracking
+            VALUES(:NEW.Emp_no,:NEW.Emp_salary);
+
+            DBMS_OUTPUT.PUT_LINE
+            (
+                'Salary updated below 50000'
+            );
+
+        END IF;
+
+    --------------------------------------------------
+    -- DELETE CONDITION
+    --------------------------------------------------
+
+    ELSIF DELETING THEN
+
+        DBMS_OUTPUT.PUT_LINE
+        (
+            'Record Deleted'
+        );
+
+    END IF;
+
+END;
+/
+
+
+Testing Trigger
+--------------------------------------------------
+-- INSERT Operation
+--------------------------------------------------
+
+INSERT INTO Emp
+VALUES(103,'Sneha',45000);
+
+--------------------------------------------------
+-- UPDATE Operation
+--------------------------------------------------
+
+UPDATE Emp
+SET Emp_salary = 40000
+WHERE Emp_no = 101;
+
+--------------------------------------------------
+-- DELETE Operation
+--------------------------------------------------
+
+DELETE FROM Emp
+WHERE Emp_no = 102;
+
+COMMIT;
+
+--------------------------------------------------
+-- Display Tracking Table
+--------------------------------------------------
+
+SELECT * FROM Tracking;
+
+Aim:
+
+To create an AFTER trigger for INSERT, UPDATE and DELETE operations on EMP table.
+
+Objective:
+To create EMP and Tracking tables.
+To execute trigger when salary inserted or updated is less than Rs. 50,000.
+To store new employee values into Tracking table.
+Theory:
+
+A Trigger is a stored PL/SQL block that automatically executes when database events such as INSERT, UPDATE or DELETE occur. AFTER trigger executes after the completion of the event. In this experiment, a trigger is created on EMP table. Whenever a salary less than Rs. 50,000 is inserted or updated, the trigger gets activated and stores employee number and salary into Tracking table. Special variables :NEW and :OLD are used to access new and previous values of records.
+
+Conclusion:
+
+Thus, the AFTER trigger on EMP table was successfully created and executed for INSERT, UPDATE and DELETE operations. Employee records having salary less than Rs. 50,000 were successfully stored in Tracking table.

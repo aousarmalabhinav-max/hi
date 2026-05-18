@@ -1,0 +1,107 @@
+--------------------------------------------------
+-- Create EMP Table
+--------------------------------------------------
+
+CREATE TABLE emp(
+    emp_no NUMBER,
+    salary NUMBER
+);
+
+--------------------------------------------------
+-- Create increment_salary Table
+--------------------------------------------------
+
+CREATE TABLE increment_salary(
+    emp_no NUMBER,
+    salary NUMBER
+);
+
+--------------------------------------------------
+-- Insert Sample Data
+--------------------------------------------------
+
+INSERT INTO emp
+VALUES(101,20000);
+
+INSERT INTO emp
+VALUES(102,50000);
+
+INSERT INTO emp
+VALUES(103,25000);
+
+INSERT INTO emp
+VALUES(104,60000);
+
+COMMIT;
+
+--------------------------------------------------
+-- PL/SQL Block
+--------------------------------------------------
+
+DECLARE
+
+    avg_sal NUMBER;
+
+    CURSOR c1 IS
+    SELECT emp_no,salary
+    FROM emp
+    WHERE salary <
+    (
+        SELECT AVG(salary)
+        FROM emp
+    );
+
+    eno NUMBER;
+    sal NUMBER;
+    new_sal NUMBER;
+
+BEGIN
+
+    SELECT AVG(salary)
+    INTO avg_sal
+    FROM emp;
+
+    OPEN c1;
+
+    LOOP
+
+        FETCH c1 INTO eno,sal;
+
+        EXIT WHEN c1%NOTFOUND;
+
+        new_sal := sal + (sal * 0.10);
+
+        UPDATE emp
+        SET salary = new_sal
+        WHERE emp_no = eno;
+
+        INSERT INTO increment_salary
+        VALUES(eno,new_sal);
+
+    END LOOP;
+
+    CLOSE c1;
+
+END;
+/
+
+
+Aim:
+
+To write a PL/SQL block to increase salary of employees having salary less than average salary of organization and store updated records in increment_salary table.
+
+Objective:
+To calculate average salary of organization.
+To increase salary of employees by 10%.
+To store updated salary details in increment_salary table.
+Theory:
+
+PL/SQL is Oracle’s procedural language used to combine SQL statements with programming constructs. In this experiment, average salary of employees is calculated from emp table. Employees having salary less than average salary are identified and their salary is increased by 10%.
+
+The salary increment formula used is:
+
+New Salary=Salary+(Salary×0.10)
+
+Conclusion:
+
+Thus, the PL/SQL block was successfully executed to increase salary of employees earning less than average salary and updated records were stored in the increment_salary table.

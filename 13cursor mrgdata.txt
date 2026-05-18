@@ -1,0 +1,107 @@
+--------------------------------------------------
+-- Create Old RollCall Table
+--------------------------------------------------
+
+CREATE TABLE O_RollCall(
+    Roll_No NUMBER,
+    Name VARCHAR2(30)
+);
+
+--------------------------------------------------
+-- Create New RollCall Table
+--------------------------------------------------
+
+CREATE TABLE N_RollCall(
+    Roll_No NUMBER,
+    Name VARCHAR2(30)
+);
+
+--------------------------------------------------
+-- Insert Sample Data
+--------------------------------------------------
+
+INSERT INTO O_RollCall
+VALUES(1,'Aditya');
+
+INSERT INTO O_RollCall
+VALUES(2,'Rahul');
+
+INSERT INTO N_RollCall
+VALUES(2,'Rahul');
+
+INSERT INTO N_RollCall
+VALUES(3,'Sneha');
+
+INSERT INTO N_RollCall
+VALUES(4,'Pooja');
+
+COMMIT;
+
+--------------------------------------------------
+-- PL/SQL Block Using Cursor
+--------------------------------------------------
+
+DECLARE
+
+    CURSOR c1 IS
+    SELECT *
+    FROM N_RollCall;
+
+    rno NUMBER;
+    rname VARCHAR2(30);
+
+    cnt NUMBER;
+
+BEGIN
+
+    OPEN c1;
+
+    LOOP
+
+        FETCH c1 INTO rno,rname;
+
+        EXIT WHEN c1%NOTFOUND;
+
+        SELECT COUNT(*)
+        INTO cnt
+        FROM O_RollCall
+        WHERE Roll_No = rno;
+
+        IF cnt = 0 THEN
+
+            INSERT INTO O_RollCall
+            VALUES(rno,rname);
+
+        END IF;
+
+    END LOOP;
+
+    CLOSE c1;
+
+END;
+/
+
+--------------------------------------------------
+-- Display Final Table
+--------------------------------------------------
+
+SELECT * FROM O_RollCall;
+
+
+
+Aim:
+
+To write a PL/SQL block using cursor to merge records from N_RollCall table into O_RollCall table without duplicating existing records.
+
+Objective:
+To use cursor in PL/SQL.
+To compare records between two tables.
+To insert only non-duplicate records into O_RollCall table.
+
+Theory:
+
+A Cursor in PL/SQL is used to process records one by one from a query result. In this experiment, two tables namely N_RollCall and O_RollCall are used. The cursor fetches records from N_RollCall table and checks whether the same record already exists in O_RollCall table. If the record is not present, it is inserted into O_RollCall table; otherwise, it is skipped. This helps in merging tables without duplication of data.
+
+Conclusion:
+
+Thus, the PL/SQL block using cursor was successfully executed to merge records from N_RollCall table into O_RollCall table while avoiding duplicate entries.

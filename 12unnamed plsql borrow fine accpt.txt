@@ -1,0 +1,99 @@
+--------------------------------------------------
+-- Create Borrower Table
+--------------------------------------------------
+
+CREATE TABLE Borrower(
+    Rollin NUMBER,
+    Name VARCHAR2(30),
+    DateofIssue DATE,
+    NameofBook VARCHAR2(50),
+    Status CHAR(1)
+);
+
+--------------------------------------------------
+-- Create Fine Table
+--------------------------------------------------
+
+CREATE TABLE Fine(
+    Roll_no NUMBER,
+    Date1 DATE,
+    Amt NUMBER
+);
+
+--------------------------------------------------
+-- Insert Sample Data
+--------------------------------------------------
+
+INSERT INTO Borrower
+VALUES(1,'Aditya','01-MAY-2026','DBMS','I');
+
+COMMIT;
+
+--------------------------------------------------
+-- PL/SQL Block
+--------------------------------------------------
+
+DECLARE
+
+    rno NUMBER;
+    bname VARCHAR2(50);
+
+    issue_date DATE;
+    days NUMBER;
+    fine_amt NUMBER :=0;
+
+BEGIN
+
+    rno := &Roll_No;
+    bname := '&Book_Name';
+
+    SELECT DateofIssue
+    INTO issue_date
+    FROM Borrower
+    WHERE Rollin = rno
+    AND NameofBook = bname;
+
+    days := SYSDATE - issue_date;
+
+    IF(days >=15 AND days <=30) THEN
+
+        fine_amt := days * 5;
+
+    ELSIF(days >30) THEN
+
+        fine_amt := (30*5) + ((days-30)*50);
+
+    END IF;
+
+    UPDATE Borrower
+    SET Status='R'
+    WHERE Rollin = rno
+    AND NameofBook = bname;
+
+    IF(fine_amt >0) THEN
+
+        INSERT INTO Fine
+        VALUES(rno,SYSDATE,fine_amt);
+
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE('Fine Amount = ' || fine_amt);
+
+END;
+/
+
+Aim:
+
+To write an unnamed PL/SQL block for calculating library fine based on delayed book submission.
+
+Objective:
+To calculate fine based on number of delayed days.
+To update the status of returned book.
+To insert fine details into Fine table when fine condition is satisfied.
+Theory:
+
+PL/SQL is a procedural language used with Oracle databases. It supports variables, conditions and SQL statements together in one block. In this experiment, the Borrower table stores issue details of books while the Fine table stores fine information. The program checks the number of delayed days from the issue date. If delay is between 15 to 30 days, fine is Rs 5 per day. If delay is greater than 30 days, fine is calculated as Rs 5 per day for first 30 days and Rs 50 per day for remaining days. After returning the book, status changes from ‘I’ (Issued) to ‘R’ (Returned).
+
+Conclusion:
+
+Thus, the unnamed PL/SQL block was successfully executed to calculate library fine based on delayed days, update borrower status and store fine details into the Fine table.

@@ -1,0 +1,129 @@
+--------------------------------------------------
+-- Create Library Table
+--------------------------------------------------
+
+CREATE TABLE Library(
+    Book_id NUMBER,
+    Book_name VARCHAR2(50),
+    Author VARCHAR2(50),
+    Price NUMBER
+);
+
+--------------------------------------------------
+-- Create Library_Audit Table
+--------------------------------------------------
+
+CREATE TABLE Library_Audit(
+    Book_id NUMBER,
+    Book_name VARCHAR2(50),
+    Author VARCHAR2(50),
+    Price NUMBER,
+    Operation VARCHAR2(20),
+    Action_Date DATE
+);
+
+--------------------------------------------------
+-- Insert Sample Records
+--------------------------------------------------
+
+INSERT INTO Library
+VALUES(101,'DBMS','Korth',500);
+
+INSERT INTO Library
+VALUES(102,'Java','James',600);
+
+COMMIT;
+
+--------------------------------------------------
+-- BEFORE UPDATE OR DELETE Trigger
+--------------------------------------------------
+
+CREATE OR REPLACE TRIGGER Library_Before_Trigger
+
+BEFORE UPDATE OR DELETE
+ON Library
+
+FOR EACH ROW
+
+BEGIN
+
+    INSERT INTO Library_Audit
+    VALUES
+    (
+        :OLD.Book_id,
+        :OLD.Book_name,
+        :OLD.Author,
+        :OLD.Price,
+        'BEFORE',
+        SYSDATE
+    );
+
+END;
+/
+
+AFTER Trigger
+--------------------------------------------------
+-- AFTER UPDATE OR DELETE Trigger
+--------------------------------------------------
+
+CREATE OR REPLACE TRIGGER Library_After_Trigger
+
+AFTER UPDATE OR DELETE
+ON Library
+
+FOR EACH ROW
+
+BEGIN
+
+    INSERT INTO Library_Audit
+    VALUES
+    (
+        :OLD.Book_id,
+        :OLD.Book_name,
+        :OLD.Author,
+        :OLD.Price,
+        'AFTER',
+        SYSDATE
+    );
+
+END;
+/
+
+Testing Trigger
+--------------------------------------------------
+-- Update Record
+--------------------------------------------------
+
+UPDATE Library
+SET Price = 700
+WHERE Book_id = 101;
+
+--------------------------------------------------
+-- Delete Record
+--------------------------------------------------
+
+DELETE FROM Library
+WHERE Book_id = 102;
+
+COMMIT;
+
+--------------------------------------------------
+-- Display Audit Table
+--------------------------------------------------
+
+SELECT * FROM Library_Audit;
+
+Aim:
+
+To create row level BEFORE and AFTER triggers on Library table for maintaining audit records.
+
+Objective:
+To create Library and Library_Audit tables.
+To create BEFORE and AFTER row level triggers.
+To store old values of updated or deleted records into Library_Audit table.
+Theory:
+
+A Trigger is a stored PL/SQL block that automatically executes when a specified database event occurs. Row level triggers execute once for each affected row. BEFORE trigger executes before update or delete operation, while AFTER trigger executes after the operation. In this experiment, old values of updated or deleted records from Library table are stored in Library_Audit table for tracking and auditing purposes.
+
+Conclusion:
+Thus, row level BEFORE and AFTER triggers were successfully created on Library table and old records were stored in Library_Audit table whenever update or delete operations were performed.

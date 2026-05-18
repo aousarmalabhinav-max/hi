@@ -1,0 +1,114 @@
+ --------------------------------------------------
+-- Create CUSTOMERS Table
+--------------------------------------------------
+
+CREATE TABLE CUSTOMERS(
+    ID NUMBER,
+    NAME VARCHAR2(30),
+    AGE NUMBER,
+    ADDRESS VARCHAR2(50),
+    SALARY NUMBER
+);
+
+--------------------------------------------------
+-- Insert Sample Records
+--------------------------------------------------
+
+INSERT INTO CUSTOMERS
+VALUES(101,'Aditya',22,'Pune',30000);
+
+INSERT INTO CUSTOMERS
+VALUES(102,'Rahul',23,'Mumbai',40000);
+
+COMMIT;
+
+--------------------------------------------------
+-- Create Trigger
+--------------------------------------------------
+
+CREATE OR REPLACE TRIGGER customer_trigger
+
+BEFORE INSERT OR UPDATE OR DELETE
+ON CUSTOMERS
+
+FOR EACH ROW
+
+BEGIN
+
+    IF INSERTING THEN
+
+        DBMS_OUTPUT.PUT_LINE
+        (
+            'New Salary = ' || :NEW.SALARY
+        );
+
+    ELSIF UPDATING THEN
+
+        DBMS_OUTPUT.PUT_LINE
+        (
+            'Old Salary = ' || :OLD.SALARY
+        );
+
+        DBMS_OUTPUT.PUT_LINE
+        (
+            'New Salary = ' || :NEW.SALARY
+        );
+
+        DBMS_OUTPUT.PUT_LINE
+        (
+            'Salary Difference = ' ||
+            (:NEW.SALARY - :OLD.SALARY)
+        );
+
+    ELSIF DELETING THEN
+
+        DBMS_OUTPUT.PUT_LINE
+        (
+            'Deleted Salary = ' || :OLD.SALARY
+        );
+
+    END IF;
+
+END;
+/
+
+Testing Trigger
+--------------------------------------------------
+-- INSERT Operation
+--------------------------------------------------
+
+INSERT INTO CUSTOMERS
+VALUES(103,'Sneha',24,'Delhi',50000);
+
+--------------------------------------------------
+-- UPDATE Operation
+--------------------------------------------------
+
+UPDATE CUSTOMERS
+SET SALARY = 45000
+WHERE ID = 102;
+
+--------------------------------------------------
+-- DELETE Operation
+--------------------------------------------------
+
+DELETE FROM CUSTOMERS
+WHERE ID = 101;
+
+COMMIT;
+
+Aim:
+
+To create a row level trigger on CUSTOMERS table for INSERT, UPDATE and DELETE operations.
+
+Objective:
+To create a trigger on CUSTOMERS table.
+To display salary difference between old and new values.
+To execute trigger automatically during INSERT, UPDATE and DELETE operations.
+Theory:
+
+A Trigger is a PL/SQL block that automatically executes when a database event occurs. Row level trigger executes once for each row affected by INSERT, UPDATE or DELETE operations. In this experiment, a trigger is created on CUSTOMERS table to display the salary difference between old and new salary values. Special variables :OLD and :NEW are used to access previous and updated values of a record.
+
+Conclusion:
+
+Thus, the row level trigger on CUSTOMERS table was successfully created and executed for INSERT, UPDATE and DELETE operations while displaying salary differences between old and new values.

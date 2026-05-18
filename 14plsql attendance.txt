@@ -1,0 +1,93 @@
+--------------------------------------------------
+-- Create Student Table
+--------------------------------------------------
+
+CREATE TABLE Student(
+    Roll NUMBER,
+    Name VARCHAR2(30),
+    Attendance NUMBER,
+    Status VARCHAR2(20)
+);
+
+--------------------------------------------------
+-- Insert Sample Data
+--------------------------------------------------
+
+INSERT INTO Student
+VALUES(1,'Aditya',80,NULL);
+
+INSERT INTO Student
+VALUES(2,'Rahul',65,NULL);
+
+INSERT INTO Student
+VALUES(3,'Sneha',90,NULL);
+
+COMMIT;
+
+--------------------------------------------------
+-- PL/SQL Block
+--------------------------------------------------
+
+DECLARE
+
+    rno NUMBER;
+    att NUMBER;
+
+BEGIN
+
+    rno := &Roll_No;
+
+    SELECT Attendance
+    INTO att
+    FROM Student
+    WHERE Roll = rno;
+
+    IF att < 75 THEN
+
+        UPDATE Student
+        SET Status='Detained'
+        WHERE Roll = rno;
+
+        DBMS_OUTPUT.PUT_LINE('Term not granted');
+
+    ELSE
+
+        UPDATE Student
+        SET Status='Not Detained'
+        WHERE Roll = rno;
+
+        DBMS_OUTPUT.PUT_LINE('Term granted');
+
+    END IF;
+
+EXCEPTION
+
+    WHEN NO_DATA_FOUND THEN
+
+        DBMS_OUTPUT.PUT_LINE('Student Record Not Found');
+
+    WHEN OTHERS THEN
+
+        DBMS_OUTPUT.PUT_LINE('Error Occurred');
+
+END;
+/
+
+
+Aim:
+
+To write a PL/SQL block to check student attendance and update status based on attendance percentage with exception handling.
+
+Objective:
+To accept roll number from user.
+To check attendance percentage from Student table.
+To update student status based on attendance condition.
+To handle exceptions in PL/SQL.
+
+Theory:
+
+PL/SQL supports conditional statements and exception handling for developing database applications. In this experiment, attendance of a student is checked using roll number entered by the user. If attendance is less than 75%, the student is marked as “Detained” and message “Term not granted” is displayed. Otherwise, the student is marked as “Not Detained” and message “Term granted” is displayed. Exception handling is used to manage errors such as invalid roll number or missing records.
+
+
+Conclusion:
+Thus, the PL/SQL block was successfully executed to check attendance percentage, update student status accordingly and handle exceptions using PL/SQL exception handling mechanism.

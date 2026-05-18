@@ -1,0 +1,54 @@
+--------------------------------------------------
+-- Create Table
+--------------------------------------------------
+
+CREATE TABLE areas(
+    radius NUMBER,
+    area NUMBER(10,2)
+);
+
+--------------------------------------------------
+-- PL/SQL Block
+--------------------------------------------------
+
+DECLARE
+    r NUMBER;
+    a NUMBER(10,2);
+
+BEGIN
+
+    FOR r IN 5..9 LOOP
+
+        a := 3.14 * r * r;
+
+        INSERT INTO areas
+        VALUES(r,a);
+
+    END LOOP;
+
+END;
+/
+
+--------------------------------------------------
+-- Display Table
+--------------------------------------------------
+
+SELECT * FROM areas;
+
+
+
+Aim:
+
+To write a PL/SQL program to calculate the area of a circle for radius values from 5 to 9 and store the results in a table.
+
+Objective:
+To create a table named areas.
+To calculate area of a circle using PL/SQL loop.
+To insert radius and calculated area into the table.
+Theory:
+
+PL/SQL is Oracle’s procedural extension of SQL that combines SQL statements with programming constructs such as loops, variables and conditions. In this experiment, a loop is used to calculate the area of a circle using the formula:A=πr2
+
+Conclusion:
+
+Thus, the PL/SQL program was successfully executed to calculate the area of circles for radius values from 5 to 9 and the results were stored in the areas table.
